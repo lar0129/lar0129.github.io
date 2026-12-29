@@ -140,57 +140,57 @@
 <body>
   
   
+    <nav class="navbar" aria-label="主导航">
+  <div class="navbar-tools">
     
-
-
-  <nav class="navbar">
-    <div class="left">
-      
-        <i class="iconfont iconhome j-navbar-back-home"></i>
-      
-      
-        <i class="iconfont iconqrcode j-navbar-qrcode"></i>
-      
-      
-        <i class="iconfont iconmoono" id="color-toggle" color-toggle="light"></i>
-      
-      
-    </div>
-    <div class="center">归档</div>
-    <div class="right">
-      <i class="iconfont iconmenu j-navbar-menu"></i>
-    </div>
-    
+      <button type="button" class="iconfont iconqrcode j-navbar-qrcode" aria-label="二维码" aria-controls="qrcode-navbar"></button>
       <div id="qrcode-navbar"></div>
     
-  </nav>
-
-  
-  
-
-<nav class="menu">
-  <div class="menu-container">
-    <div class="menu-close">
-      <i class="iconfont iconbaseline-close-px"></i>
-    </div>
-    <ul class="menu-content"><li class="menu-item">
-        <a href="/ " class="underline "> 首页</a>
-      </li><li class="menu-item">
-        <a href="/galleries/ " class="underline "> 摄影</a>
-      </li><li class="menu-item">
-        <a href="/archives/ " class="underline "> 文章</a>
-      </li><li class="menu-item">
-        <a href="/categories/ " class="underline "> 分类</a>
-      </li><li class="menu-item">
-        <a href="/about/ " class="underline "> 关于我</a>
-      </li><li class="menu-item">
-        <a target="_blank" rel="noopener" href="https://www.lianganran.top/scholar " class="underline "> English Website</a>
-      </li></ul>
     
-      <div class="menu-copyright">Created by Anran with 💗 <br> <p>Powered by <a target="_blank" href="https://hexo.io">Hexo</a> theme - <a target="_blank" href="https://github.com/izhaoo/hexo-theme-zhaoo">zhaoo</a></p> @2022-2024</div>
+      <button type="button" class="iconfont iconmoono" id="color-toggle" color-toggle="light" aria-label="切换深浅色"></button>
+    
     
   </div>
+  
+  <ul class="menu">
+  
+    <li>
+      <a href="/">首页</a>
+    </li>
+  
+    <li>
+      <a href="/archives/" aria-current="page">文章</a>
+    </li>
+  
+    <li>
+      <a href="/categories/">分类</a>
+    </li>
+  
+    <li>
+      <a href="/galleries/">摄影</a>
+    </li>
+  
+    <li>
+      <a href="/books/">书籍</a>
+    </li>
+  
+    <li>
+      <a href="/movies/">电影</a>
+    </li>
+  
+    <li>
+      <a href="/about/">关于我</a>
+    </li>
+  
+    <li>
+      <a target="_blank" rel="noopener" href="https://en.lianganran.top/" hreflang="en" title="English website">EN</a>
+    </li>
+  
+</ul>
+
 </nav>
+
+  
   <main id="main">
   <section class="archive">
     <div class="archive-container">
@@ -234,6 +234,12 @@
         
           
           <div class="archive-item">
+            <a class="archive-date" href="/2023/12/10/Index-HOT/">十二月 10</a>
+            <a class="archive-title" href="/2023/12/10/Index-HOT/">HOT：A Height Optimized Trie Index</a>
+          </div>
+        
+          
+          <div class="archive-item">
             <a class="archive-date" href="/2023/12/10/Index-Learned%20index/">十二月 10</a>
             <a class="archive-title" href="/2023/12/10/Index-Learned%20index/">Learned index 综述</a>
           </div>
@@ -242,12 +248,6 @@
           <div class="archive-item">
             <a class="archive-date" href="/2023/12/10/Index-Masstree/">十二月 10</a>
             <a class="archive-title" href="/2023/12/10/Index-Masstree/">Masstree：A cache-friendly mashup of tries and B-trees</a>
-          </div>
-        
-          
-          <div class="archive-item">
-            <a class="archive-date" href="/2023/12/10/Index-HOT/">十二月 10</a>
-            <a class="archive-title" href="/2023/12/10/Index-HOT/">HOT：A Height Optimized Trie Index</a>
           </div>
         
           
@@ -276,26 +276,26 @@
         
           
           <div class="archive-item">
-            <a class="archive-date" href="/2023/02/10/Lecture%2013%20%E6%80%BB%E7%BA%BF/">二月 10</a>
-            <a class="archive-title" href="/2023/02/10/Lecture%2013%20%E6%80%BB%E7%BA%BF/">计算机组成原理-学习笔记13-总线</a>
-          </div>
-        
-          
-          <div class="archive-item">
             <a class="archive-date" href="/2023/02/10/Lecture%2012%20%E8%99%9A%E6%8B%9F%E5%82%A8%E5%AD%98%E5%99%A8/">二月 10</a>
             <a class="archive-title" href="/2023/02/10/Lecture%2012%20%E8%99%9A%E6%8B%9F%E5%82%A8%E5%AD%98%E5%99%A8/">计算机组成原理-学习笔记12-虚拟存储器</a>
           </div>
         
           
           <div class="archive-item">
-            <a class="archive-date" href="/2023/02/10/Lecture%2015%20%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF/">二月 10</a>
-            <a class="archive-title" href="/2023/02/10/Lecture%2015%20%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF/">计算机组成原理-学习笔记15-指令流水线</a>
+            <a class="archive-date" href="/2023/02/10/Lecture%2013%20%E6%80%BB%E7%BA%BF/">二月 10</a>
+            <a class="archive-title" href="/2023/02/10/Lecture%2013%20%E6%80%BB%E7%BA%BF/">计算机组成原理-学习笔记13-总线</a>
           </div>
         
           
           <div class="archive-item">
             <a class="archive-date" href="/2023/02/10/Lecture%2014%20%E6%8C%87%E4%BB%A4%E9%9B%86/">二月 10</a>
             <a class="archive-title" href="/2023/02/10/Lecture%2014%20%E6%8C%87%E4%BB%A4%E9%9B%86/">计算机组成原理-学习笔记14-指令集</a>
+          </div>
+        
+          
+          <div class="archive-item">
+            <a class="archive-date" href="/2023/02/10/Lecture%2015%20%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF/">二月 10</a>
+            <a class="archive-title" href="/2023/02/10/Lecture%2015%20%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF/">计算机组成原理-学习笔记15-指令流水线</a>
           </div>
         
           
@@ -366,14 +366,14 @@
         
           
           <div class="archive-item">
-            <a class="archive-date" href="/2023/01/10/algorithm-Lecture%204%20Tree/">一月 10</a>
-            <a class="archive-title" href="/2023/01/10/algorithm-Lecture%204%20Tree/">数据结构-树-学习笔记</a>
+            <a class="archive-date" href="/2023/01/10/algorithm-Lecture%208%20%E5%9B%BE/">一月 10</a>
+            <a class="archive-title" href="/2023/01/10/algorithm-Lecture%208%20%E5%9B%BE/">数据结构-图-学习笔记</a>
           </div>
         
           
           <div class="archive-item">
-            <a class="archive-date" href="/2023/01/10/algorithm-Lecture%208%20%E5%9B%BE/">一月 10</a>
-            <a class="archive-title" href="/2023/01/10/algorithm-Lecture%208%20%E5%9B%BE/">数据结构-图-学习笔记</a>
+            <a class="archive-date" href="/2023/01/10/algorithm-Lecture%204%20Tree/">一月 10</a>
+            <a class="archive-title" href="/2023/01/10/algorithm-Lecture%204%20Tree/">数据结构-树-学习笔记</a>
           </div>
         
           

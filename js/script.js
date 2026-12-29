@@ -4,26 +4,12 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
   "use strict";
 
   var fn = {
-    showMenu: function () {
-      $(".menu").fadeIn(300);
-      $("body").addClass("lock-screen");
-      fn.hideFab();
-      ZHAOO.utils.bindKeyup(27, function () {
-        fn.hideMenu();
-        $(".navbar").removeClass("hide");
-      });
-    },
-    hideMenu: function () {
-      $(".menu").fadeOut(300);
-      $("body").removeClass("lock-screen");
-    },
     showSearch: function () {
       $(".search").fadeIn(300);
       $("body").addClass("lock-screen");
       fn.hideFab();
       ZHAOO.utils.bindKeyup(27, function () {
         fn.hideSearch();
-        $(".navbar").removeClass("hide");
       });
     },
     hideSearch: function () {
@@ -64,64 +50,6 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
       $('body,html').animate({
         scrollTop: '0px'
       }, 800);
-    },
-    navbar: {
-      mobile: function () {
-        var height = $(window).height();
-        if (CONFIG.isHome) {
-          $(".navbar").addClass("transparent");
-        } else {
-          $(".navbar").addClass("hide");
-        }
-        var before = $(window).scrollTop();
-        $(window).off('scroll.navbar').on("scroll.navbar", ZHAOO.utils.throttle(function () {
-          var after = $(window).scrollTop();
-          if (!CONFIG.isHome) {
-            if (before > after && after > 300) {
-              $(".navbar").removeClass("hide");
-            } else if (before < after || after < 300) {
-              $(".navbar").addClass("hide");
-            }
-          }
-          if (CONFIG.isHome) {
-            if (before < after && after > height) {
-              $(".navbar").removeClass("transparent");
-            } else if (before > after && after < height) {
-              $(".navbar").addClass("transparent");
-            } else if (before > after) {
-              $(".navbar").removeClass("hide");
-            } else if (before < after) {
-              $(".navbar").addClass("hide");
-            }
-          }
-          before = after;
-        }, 100));
-      },
-      desktop: function () {
-        $(".navbar").addClass("transparent");
-        function center() {
-          if ($(window).scrollTop() > 60) {
-            $(".navbar .center").addClass("hide");
-          } else {
-            $(".navbar .center").removeClass("hide");
-            if (!CONFIG.isHome) {
-              $(".navbar").removeClass("transparent");
-            }
-          }
-        }
-        center();
-        var before = $(window).scrollTop();
-        $(window).off('scroll.navbar').on("scroll.navbar", ZHAOO.utils.throttle(function () {
-          center();
-          var after = $(window).scrollTop();
-          if (before > after) {
-            $(".navbar").removeClass("hide");
-          } else if (before < after) {
-            $(".navbar").addClass("hide");
-          }
-          before = after;
-        }, 100));
-      },
     },
     motto: function () {
       if (CONFIG.preview.motto.api) {
@@ -246,7 +174,7 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
           var $target = $(decodeURIComponent(this.hash));
           $target = $target.length && $target || $("[name=" + this.hash.slice(1) + "]");
           if ($target.length) {
-            var targetOffset = $target.offset().top;
+            var targetOffset = $target.offset().top - ($(".navbar").outerHeight() || 0);
             $("html,body").animate({
               scrollTop: targetOffset
             }, 500);
@@ -279,12 +207,6 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
       } else {
         $(window).scroll(fn.scroolFab);
       }
-    },
-    menu: function () {
-      $(".menu-close").on("click", function () {
-        fn.hideMenu();
-        $(".navbar").removeClass("hide");
-      });
     },
     scroolToTop: function () {
       $(".fab-up").on("click", function () {
@@ -330,15 +252,15 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
       }, 1000));
     },
     navbar: function () {
-      $(window).resize(ZHAOO.utils.throttle(function () {
-        ZHAOO.utils.isDesktop() && fn.navbar.desktop();
-        ZHAOO.utils.isMobile() && fn.navbar.mobile();
-      }, 1000)).resize();
-      $(".j-navbar-menu").on("click", function () {
-        fn.showMenu();
-        $(".navbar").addClass("hide");
-        $(".qrcode").fadeOut(300);
-      });
+      var $navbar = $(".navbar");
+      var hasPreview = $(".preview-image").length > 0;
+      function updateNavbar() {
+        var scrolled = window.scrollY > 60;
+        $navbar.toggleClass("transparent", hasPreview && !scrolled);
+        $navbar.toggleClass("scrolled", scrolled);
+      }
+      updateNavbar();
+      $(window).on("scroll.navbar", ZHAOO.utils.throttle(updateNavbar, 80));
       $(".j-navbar-qrcode").on("click", function () {
         if ($("#qrcode-navbar").is(":hidden")) {
           $("#qrcode-navbar").fadeIn(300);
@@ -346,12 +268,8 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
           $("#qrcode-navbar").fadeOut(300);
         }
       });
-      $(".j-navbar-back-home").on("click", function () {
-        window.location.href = "/";
-      });
       $(".j-navbar-search").on("click", function () {
         fn.showSearch();
-        $(".navbar").addClass("hide");
         $(".qrcode").fadeOut(300);
       });
     },
@@ -445,7 +363,6 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
       if (!path) return;
       $(".search-close").on("click", function () {
         fn.hideSearch();
-        $(".navbar").removeClass("hide");
       });
       fn.doSearch(path, 'search-input', 'search-output');
     },
@@ -465,7 +382,6 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
     action.loading();
     action.fab();
     action.navbar();
-    action.menu();
     action.scroolToTop();
     action.preview();
     CONFIG.fancybox && action.fancybox();
