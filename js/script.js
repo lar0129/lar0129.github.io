@@ -7,7 +7,6 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
     showSearch: function () {
       $(".search").fadeIn(300);
       $("body").addClass("lock-screen");
-      fn.hideFab();
       ZHAOO.utils.bindKeyup(27, function () {
         fn.hideSearch();
       });
@@ -15,41 +14,6 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
     hideSearch: function () {
       $(".search").fadeOut(300);
       $("body").removeClass("lock-screen");
-    },
-    activeFab: function () {
-      $(".fab-up").addClass("fab-up-active");
-      $(".fab-plus").addClass("fab-plus-active");
-      $(".fab-daovoice").addClass("fab-daovoice-active");
-      $(".fab-tencent-chao").addClass("fab-tencent-chao-active");
-      $(".fab-like").addClass("fab-like-active");
-    },
-    freezeFab: function () {
-      $(".fab-up").removeClass("fab-up-active");
-      $(".fab-plus").removeClass("fab-plus-active");
-      $(".fab-daovoice").removeClass("fab-daovoice-active");
-      $(".fab-tencent-chao").removeClass("fab-tencent-chao-active");
-      $(".fab-like").removeClass("fab-like-active");
-    },
-    showFab: function () {
-      $(".fab").removeClass("fab-hide").addClass("fab-show");
-    },
-    hideFab: function () {
-      $(".fab").addClass("fab-hide").removeClass("fab-show");
-    },
-    scroolFab: function () {
-      var height = $(window).height();
-      var scrollTop = $(window).scrollTop();
-      if (scrollTop > height) {
-        fn.showFab();
-      } else {
-        fn.freezeFab();
-        fn.hideFab();
-      }
-    },
-    scroolToTop: function () {
-      $('body,html').animate({
-        scrollTop: '0px'
-      }, 800);
     },
     motto: function () {
       if (CONFIG.preview.motto.api) {
@@ -189,29 +153,22 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
       $("body").removeClass("lock-screen");
     },
     fab: function () {
-      $(".fab-plus").on("click", function () {
-        if ($(this).hasClass("fab-plus-active")) {
-          fn.freezeFab();
-        } else {
-          fn.activeFab();
-        }
+      $(".fab-up").on("click", function () {
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
       });
       $(".fab-daovoice").on("click", function () {
         daovoice('openMessages');
       });
-      $(".fab-up, .fab-daovoice, fab-tencent-chao").on("click", function () {
-        fn.freezeFab();
-      });
-      if (CONFIG.fab.always_show) {
-        fn.showFab();
-      } else {
-        $(window).scroll(fn.scroolFab);
+      if (!CONFIG.fab.always_show) {
+        var updateVisibility = function () {
+          $(".fab-actions").prop("hidden", window.scrollY <= window.innerHeight);
+        };
+        updateVisibility();
+        $(window).on("scroll resize", updateVisibility);
       }
-    },
-    scroolToTop: function () {
-      $(".fab-up").on("click", function () {
-        fn.scroolToTop();
-      })
     },
     fancybox: function () {
       $(".fancybox").fancybox();
@@ -380,9 +337,8 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
   $(function () {
     action.smoothScroll();
     action.loading();
-    action.fab();
+    CONFIG.fab.enable && action.fab();
     action.navbar();
-    action.scroolToTop();
     action.preview();
     CONFIG.fancybox && action.fancybox();
     CONFIG.pjax && action.pjax();
