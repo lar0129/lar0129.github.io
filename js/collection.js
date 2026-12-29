@@ -1,18 +1,19 @@
 (() => {
   const controls = document.querySelector('.collection-controls');
-  const buttons = controls.querySelectorAll('button');
-  const search = controls.querySelector('input');
-  const category = controls.querySelector('[name="category"]');
-  const year = controls.querySelector('[name="year"]');
+  const types = controls.querySelector('.collection-types');
+  const buttons = types.querySelectorAll('[aria-pressed]');
+  const more = types.querySelector('.collection-more');
+  const search = controls.querySelector('[type="search"]');
+  const toggle = controls.querySelector('.collection-toggle');
+  const filters = controls.querySelector('.collection-filters');
+  const { group, year, noted } = filters.elements;
+  const filterCount = controls.querySelector('.filter-count');
   const empty = document.querySelector('.collection-empty');
-  const subtitle = document.querySelector('.collection .header-subtitle');
-  const original = subtitle.textContent;
   const dialog = document.querySelector('.collection-detail');
   const body = dialog.querySelector('.detail-body');
   const grid = document.querySelector('.collection-grid');
   const items = [...grid.children].map(element => ({
     element,
-    groups: element.dataset.groups.split(' '),
     categories: element.dataset.categories.split(' '),
     text: (element.textContent + element.querySelector('template').content.textContent).toLowerCase()
   }));
@@ -28,27 +29,39 @@
   });
 
   function filter() {
-    const group = controls.querySelector('[aria-pressed="true"]').value;
+    const category = types.querySelector('[aria-pressed="true"]').value;
     const query = search.value.trim().toLowerCase();
+    const active = [group.value, year?.value, noted?.checked].filter(Boolean).length;
+    filterCount.textContent = active || '';
     let count = 0;
-    for (const { element, text, groups, categories } of items) {
-      element.hidden = (group && !groups.includes(group)) ||
-        (category.value && !categories.includes(category.value)) ||
-        (year?.value && year.value !== element.dataset.year) || !text.includes(query);
+    for (const { element, text, categories } of items) {
+      element.hidden = (category && !categories.includes(category)) ||
+        (group.value && group.value !== element.dataset.group) ||
+        (year?.value && year.value !== element.dataset.year) ||
+        (noted?.checked && !element.hasAttribute('data-noted')) || !text.includes(query);
       if (!element.hidden) count++;
     }
     empty.hidden = count > 0;
-    subtitle.textContent = count === items.length ? original :
-      `筛选结果 · ${count} / ${items.length} ${year ? '部' : '本'}`;
   }
 
+  more.addEventListener('click', event => {
+    const firstHidden = event.detail === 0 && [...buttons].find(button => !button.offsetWidth);
+    const expanded = types.classList.toggle('expanded');
+    more.setAttribute('aria-expanded', expanded);
+    more.textContent = expanded ? '收起' : '更多';
+    if (expanded && firstHidden) firstHidden.focus();
+  });
+  toggle.addEventListener('click', () => {
+    filters.hidden = !filters.hidden;
+    toggle.setAttribute('aria-expanded', !filters.hidden);
+  });
+  filters.addEventListener('reset', () => requestAnimationFrame(filter));
   buttons.forEach(button => button.addEventListener('click', () => {
     buttons.forEach(option => option.setAttribute('aria-pressed', option === button));
     filter();
   }));
   controls.addEventListener('input', filter);
   controls.hidden = false;
-  subtitle.setAttribute('aria-live', 'polite');
   filter();
 
   // Keep the original link available to modified clicks and browsers without dialog support.

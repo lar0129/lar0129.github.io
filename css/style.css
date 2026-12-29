@@ -2109,18 +2109,13 @@ html {
   left: 0;
 }
 .collection {
-  font-family: 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   max-width: 1240px;
   width: 86%;
   margin: 0 auto;
   min-height: calc(100vh - 350px);
 }
 .collection .header {
-  margin: 110px auto 32px;
-}
-.collection .header-subtitle {
-  font-size: clamp(16px, 1.15vw, 18px);
-  color: var(--color-text-secondary);
+  margin: 100px auto 36px;
 }
 .collection .collection-empty {
   text-align: center;
@@ -2135,115 +2130,194 @@ html {
     margin: 80px auto 16px;
   }
 }
-.collection-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  font-size: clamp(15px, 1.1vw, 17px);
-  padding-bottom: 8px;
-  margin-bottom: 32px;
+.collection-controls {
+  grid-template-columns: 1fr auto;
+  gap: 8px 28px;
+  align-items: start;
+  margin-bottom: 30px;
+  padding-bottom: 6px;
   border-bottom: 1px solid rgba(128,128,128,0.24);
+  font-size: 16px;
 }
-.collection-controls:not([hidden]) .collection-filters,
-.collection-controls:not([hidden]) .collection-tools,
-.collection-controls:not([hidden]) .collection-search {
-  display: flex;
-  align-items: center;
+.collection-controls:not([hidden]) {
+  display: grid;
 }
-.collection-controls:not([hidden]) .collection-filters {
-  gap: clamp(14px, 1.7vw, 28px);
-}
-.collection-controls:not([hidden]) button,
-.collection-controls:not([hidden]) select {
-  cursor: pointer;
+.collection-controls button,
+.collection-controls select,
+.collection-controls input {
   font: inherit;
   color: inherit;
   background: none;
   border: 0;
   padding: 0;
 }
-.collection-controls:not([hidden]) button {
-  border-bottom: 2px solid transparent;
-  line-height: 46px;
+.collection-controls button,
+.collection-controls select,
+.collection-controls label,
+.collection-controls [type=checkbox] {
+  cursor: pointer;
 }
-.collection-controls:not([hidden]) button:hover,
-.collection-controls:not([hidden]) button[aria-pressed=true] {
-  border-bottom-color: currentColor;
+.collection-controls button {
+  line-height: 44px;
+  white-space: nowrap;
 }
-.collection-controls:not([hidden]) .collection-tools {
-  gap: clamp(14px, 1.5vw, 24px);
-  font-size: 15px;
-}
-.collection-controls:not([hidden]) .collection-tools select {
-  width: auto;
-  max-width: 136px;
-  height: 40px;
-  color: var(--color-text-secondary);
-}
-.collection-controls:not([hidden]) .collection-tools select option {
-  color: var(--color-text);
-  background: var(--color-background);
-}
-.collection-controls:not([hidden]) .collection-search {
-  gap: 8px;
-  width: 178px;
-}
-.collection-controls:not([hidden]) .collection-search .iconfont {
-  font-size: 1.15em;
-}
-.collection-controls:not([hidden]) .collection-search input {
-  width: 100%;
-  min-width: 0;
-  font: inherit;
-  line-height: 40px;
-  color: inherit;
-  padding: 0;
-}
-.collection-controls:not([hidden]) .collection-search input::placeholder {
-  color: var(--color-text-secondary);
-  opacity: 0.8;
-}
-.collection-controls:not([hidden]) .collection-search:focus-within {
-  box-shadow: 0 2px currentColor;
-}
-@media (max-width: 1024px) {
-  .collection-controls:not([hidden]) {
+@media (max-width: 970px) {
+  .collection-controls {
+    grid-template-columns: 1fr;
+    gap: 0;
     margin-bottom: 22px;
     padding-bottom: 2px;
   }
-  .collection-controls:not([hidden]) .collection-tools {
-    width: 100%;
-  }
-  .collection-controls:not([hidden]) .collection-search {
-    margin-left: auto;
+}
+.collection-types {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(18px, 1.8vw, 28px);
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+.collection-types button {
+  border-bottom: 2px solid transparent;
+}
+.collection-types button:hover,
+.collection-types button[aria-pressed=true] {
+  border-color: currentColor;
+}
+.collection-types .collection-more {
+  color: var(--color-text-secondary);
+}
+.collection-types .collection-more::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 4px 9px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.collection-types .collection-more[aria-expanded=true]::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+}
+.collection-types:not(.expanded) :nth-child(n+8 of [aria-pressed=false]) {
+  display: none;
+}
+@media (max-width: 1120px) {
+  .collection-types:not(.expanded) :nth-child(n+6 of [aria-pressed=false]) {
+    display: none;
   }
 }
 @media (max-width: 576px) {
-  .collection-controls:not([hidden]) .collection-filters {
-    width: 100%;
+  .collection-types {
+    column-gap: clamp(12px, 4vw, 20px);
+    font-size: clamp(14px, 4vw, 16px);
+  }
+  .collection-types:not(.expanded) :nth-child(n+4 of [aria-pressed=false]) {
+    display: none;
+  }
+}
+.collection-tools,
+.collection-filters:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 15px;
+}
+@media (max-width: 576px) {
+  .collection-tools,
+  .collection-filters:not([hidden]) {
+    gap: 12px;
+    font-size: 14px;
+  }
+}
+.collection-toggle,
+.collection-search,
+.collection-filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.collection-tools .collection-toggle {
+  color: var(--color-text-secondary);
+}
+.collection-tools .collection-toggle[aria-expanded=true],
+.collection-tools .collection-toggle:hover {
+  color: var(--color-text);
+}
+.collection-tools .collection-toggle .filter-count:not(:empty) {
+  background: var(--color-text);
+  color: var(--color-background);
+  border-radius: 50%;
+  width: 17px;
+  line-height: 17px;
+  font-size: 12px;
+}
+.collection-tools .collection-search {
+  position: relative;
+  padding-left: 22px;
+  width: 192px;
+}
+.collection-tools .collection-search::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 16px;
+  border-left: 1px solid rgba(128,128,128,0.35);
+}
+.collection-tools .collection-search .iconfont {
+  font-size: 17px;
+}
+.collection-tools .collection-search input {
+  width: 100%;
+  min-width: 0;
+  line-height: 40px;
+}
+.collection-tools .collection-search input::placeholder {
+  color: var(--color-text-secondary);
+}
+.collection-tools .collection-search input:focus {
+  box-shadow: 0 1px currentColor;
+}
+@media (max-width: 970px) {
+  .collection-tools {
     justify-content: space-between;
-    gap: 0;
-    font-size: clamp(13px, 3.7vw, 16px);
   }
-  .collection-controls:not([hidden]) .collection-tools {
-    gap: 8px;
-  }
-  .collection-controls:not([hidden]) .collection-tools select {
-    font-size: 13px;
-    max-width: 30%;
-  }
-  .collection-controls:not([hidden]) .collection-search {
-    min-width: 0;
-    width: auto;
-    flex: 1;
-    gap: 4px;
-  }
-  .collection-controls:not([hidden]) .collection-search input {
+  .collection-tools .collection-search {
+    padding-left: 0;
+    width: 164px;
     font-size: 16px;
   }
-  .collection-controls:not([hidden]) .collection-search input::placeholder {
+  .collection-tools .collection-search::before {
+    display: none;
+  }
+}
+.collection-filters:not([hidden]) {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  row-gap: 0;
+  border-top: 1px solid rgba(128,128,128,0.15);
+}
+.collection-filters:not([hidden]) select {
+  height: 44px;
+}
+.collection-filters:not([hidden]) select option {
+  color: var(--color-text);
+  background: var(--color-background);
+}
+.collection-filters:not([hidden]) input {
+  margin: 0;
+  accent-color: var(--color-text);
+}
+.collection-filters:not([hidden]) button {
+  margin-left: auto;
+  color: var(--color-text-secondary);
+}
+.collection-filters:not([hidden]) button:hover {
+  color: var(--color-text);
+}
+@media (max-width: 380px) {
+  .collection-filters:not([hidden]) {
+    gap: 6px;
     font-size: 13px;
   }
 }
@@ -2283,9 +2357,8 @@ html {
   }
 }
 .collection-entry h2 {
-  font-size: clamp(16px, 1.15vw, 18px);
-  font-weight: 600;
-  margin: 8px 0;
+  font-size: clamp(16px, 1.3vw, 20px);
+  margin: 10px 0 8px;
   overflow-wrap: anywhere;
 }
 .collection-entry .collection-meta {
@@ -2431,8 +2504,7 @@ body:has(.collection-detail[open]) {
   flex: 0 0 124px;
 }
 .collection-detail .detail-heading h2 {
-  font-size: 23px;
-  font-weight: 600;
+  font-size: 24px;
   line-height: 1.4;
   margin: 0 0 10px;
 }
@@ -2463,7 +2535,6 @@ body:has(.collection-detail[open]) {
   justify-content: space-between;
   gap: 10px;
   font-size: 17px;
-  font-weight: 600;
   margin-bottom: 14px;
 }
 .collection-detail .detail-notes article + article {

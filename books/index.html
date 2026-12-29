@@ -196,67 +196,79 @@
   <section class="collection">
     <header class="header">
   <h1 class="header-title">书籍</h1>
-  <p class="header-subtitle">微信读书 · 书架 133 本 · 67 本有笔记</p>
+  <p class="header-subtitle">导出自微信读书 ｜ 2026-12-29</p>
 </header>
     
       <div class="collection-controls" hidden>
-        <div class="collection-filters" role="group" aria-label="阅读状态">
+        <div class="collection-types" id="collection-types" role="group" aria-label="书籍分类">
           <button type="button" value="" aria-pressed="true">全部</button>
           
-            <button type="button" value="在读" aria-pressed="false">在读</button>
+            <button type="button" value="文学" aria-pressed="false">文学</button>
           
-            <button type="button" value="读完" aria-pressed="false">读完</button>
+            <button type="button" value="精品小说" aria-pressed="false">精品小说</button>
           
-            <button type="button" value="有笔记" aria-pressed="false">有笔记</button>
+            <button type="button" value="个人成长" aria-pressed="false">个人成长</button>
           
+            <button type="button" value="经济理财" aria-pressed="false">经济理财</button>
+          
+            <button type="button" value="哲学宗教" aria-pressed="false">哲学宗教</button>
+          
+            <button type="button" value="历史" aria-pressed="false">历史</button>
+          
+            <button type="button" value="心理" aria-pressed="false">心理</button>
+          
+            <button type="button" value="人物传记" aria-pressed="false">人物传记</button>
+          
+            <button type="button" value="社会文化" aria-pressed="false">社会文化</button>
+          
+            <button type="button" value="计算机" aria-pressed="false">计算机</button>
+          
+            <button type="button" value="医学健康" aria-pressed="false">医学健康</button>
+          
+            <button type="button" value="生活百科" aria-pressed="false">生活百科</button>
+          
+            <button type="button" value="艺术" aria-pressed="false">艺术</button>
+          
+            <button type="button" value="政治军事" aria-pressed="false">政治军事</button>
+          
+            <button type="button" value="科学技术" aria-pressed="false">科学技术</button>
+          
+            <button type="button" value="男生小说" aria-pressed="false">男生小说</button>
+          
+          <button class="collection-more" type="button" aria-controls="collection-types" aria-expanded="false">更多</button>
         </div>
         <div class="collection-tools">
-          <select name="category" aria-label="书籍分类">
-            <option value="">全部分类</option>
-            
-              <option value="文学">文学 (28)</option>
-            
-              <option value="精品小说">精品小说 (27)</option>
-            
-              <option value="个人成长">个人成长 (13)</option>
-            
-              <option value="经济理财">经济理财 (13)</option>
-            
-              <option value="哲学宗教">哲学宗教 (10)</option>
-            
-              <option value="历史">历史 (10)</option>
-            
-              <option value="心理">心理 (9)</option>
-            
-              <option value="人物传记">人物传记 (6)</option>
-            
-              <option value="社会文化">社会文化 (3)</option>
-            
-              <option value="计算机">计算机 (3)</option>
-            
-              <option value="医学健康">医学健康 (2)</option>
-            
-              <option value="生活百科">生活百科 (2)</option>
-            
-              <option value="艺术">艺术 (2)</option>
-            
-              <option value="政治军事">政治军事 (2)</option>
-            
-              <option value="科学技术">科学技术 (2)</option>
-            
-              <option value="男生小说">男生小说 (1)</option>
-            
-          </select>
-          
+          <button type="button" class="collection-toggle" aria-expanded="false" aria-controls="collection-filters">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M3 7h3m6 0h9M3 17h9m6 0h3"/>
+              <circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+            </svg>
+            筛选<span class="filter-count"></span>
+          </button>
           <label class="collection-search">
             <i class="iconfont iconsearch" aria-hidden="true"></i>
             <input type="search" placeholder="书名、作者或笔记" aria-label="搜索书名、作者或笔记">
           </label>
         </div>
+        <form id="collection-filters" class="collection-filters" hidden>
+          <select name="group" aria-label="阅读状态">
+            <option value="">阅读状态</option>
+            
+              <option value="在读">在读</option>
+            
+              <option value="读完">读完</option>
+            
+          </select>
+          
+          
+            <label><input type="checkbox" name="noted">有笔记</label>
+          
+          <button type="reset">重置</button>
+        </form>
       </div>
       <ul class="collection-grid">
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/8cc32f805cd7128ccbd29d1">
               <div class="collection-cover">
                 
@@ -320,7 +332,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/ba432ac0718b66b3ba4a6a0">
               <div class="collection-cover">
                 
@@ -357,7 +369,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/a3d32b80813abb4d4g011629">
               <div class="collection-cover">
                 
@@ -419,7 +431,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="男生小说" data-year="">
+          <li data-group="在读" data-categories="男生小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/704322a0713e6ca8704cb24">
               <div class="collection-cover">
                 
@@ -456,7 +468,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/cb73280072505174cb7179d">
               <div class="collection-cover">
                 
@@ -506,7 +518,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/8cb32d9071e3bcd78cb9368">
               <div class="collection-cover">
                 
@@ -543,7 +555,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/20e3267071e55add20eb0a1">
               <div class="collection-cover">
                 
@@ -605,7 +617,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="心理" data-year="">
+          <li data-group="在读" data-categories="心理" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/09a323d0723e854209ad540">
               <div class="collection-cover">
                 
@@ -679,7 +691,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/b9032810716484ecb90fef2">
               <div class="collection-cover">
                 
@@ -729,7 +741,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/b5d32170721fbe66b5dfe7b">
               <div class="collection-cover">
                 
@@ -766,7 +778,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/17732860716516c6177c9e8">
               <div class="collection-cover">
                 
@@ -803,7 +815,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="人物传记" data-year="">
+          <li data-group="在读" data-categories="人物传记" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d2e325c0813ab8234g019ba2">
               <div class="collection-cover">
                 
@@ -865,7 +877,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/c7f32200813abb18ag0101be">
               <div class="collection-cover">
                 
@@ -902,7 +914,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="读完" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/2e0320e05cc92c2e0796c5a">
               <div class="collection-cover">
                 
@@ -976,7 +988,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/24e32400813abbf82g011d29">
               <div class="collection-cover">
                 
@@ -1013,7 +1025,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/9df32a605cda369dfe9964b">
               <div class="collection-cover">
                 
@@ -1075,7 +1087,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="读完" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/bcb32150719afe3bbcbad52">
               <div class="collection-cover">
                 
@@ -1137,7 +1149,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="文学" data-year="">
+          <li data-group="读完" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/0ce326b0726a67300cee1de">
               <div class="collection-cover">
                 
@@ -1199,7 +1211,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="医学健康" data-year="">
+          <li data-group="在读" data-categories="医学健康" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/84a32360813abb178g017fef">
               <div class="collection-cover">
                 
@@ -1261,7 +1273,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/1b5325907159cacc1b5e0e1">
               <div class="collection-cover">
                 
@@ -1298,7 +1310,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/2a332d10726332f72a34943">
               <div class="collection-cover">
                 
@@ -1335,7 +1347,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/552322205cce0b552ca9893">
               <div class="collection-cover">
                 
@@ -1372,7 +1384,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/357328a0813ab6a93g014c77">
               <div class="collection-cover">
                 
@@ -1409,7 +1421,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/c653236071e55adbc6552fe">
               <div class="collection-cover">
                 
@@ -1471,7 +1483,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/6aa325b0813aba090g018976">
               <div class="collection-cover">
                 
@@ -1508,7 +1520,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/14932fc05e3a4d149e80ecc">
               <div class="collection-cover">
                 
@@ -1564,7 +1576,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="文学" data-year="">
+          <li data-group="读完" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/f0932800813ab8cfdg0111df">
               <div class="collection-cover">
                 
@@ -1626,7 +1638,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/848324405e0fe08483ab6a4">
               <div class="collection-cover">
                 
@@ -1688,7 +1700,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/97132350813ab9e65g0129cb">
               <div class="collection-cover">
                 
@@ -1750,7 +1762,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/94c325d05e1ae594c7c1535">
               <div class="collection-cover">
                 
@@ -1812,7 +1824,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/160321a0813aba1dfg0109cf">
               <div class="collection-cover">
                 
@@ -1874,7 +1886,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/dfa322c05adf32dfa6dcc00">
               <div class="collection-cover">
                 
@@ -1911,7 +1923,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="心理" data-year="">
+          <li data-group="读完" data-categories="心理" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/29132dd0813ab6c64g0132db">
               <div class="collection-cover">
                 
@@ -1973,7 +1985,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/05e32e60813ab805ag017ecf">
               <div class="collection-cover">
                 
@@ -2035,7 +2047,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/af83263058c217af81f8979">
               <div class="collection-cover">
                 
@@ -2097,7 +2109,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/26a32c10716d376726aee58">
               <div class="collection-cover">
                 
@@ -2134,7 +2146,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="经济理财" data-year="">
+          <li data-group="读完" data-categories="经济理财" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/e1e32b00729fc94fe1e824d">
               <div class="collection-cover">
                 
@@ -2198,7 +2210,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/4f832b205cde534f844ea9c">
               <div class="collection-cover">
                 
@@ -2260,7 +2272,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="心理" data-year="">
+          <li data-group="在读" data-categories="心理" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/53e32c10813ab6fd1g010b9e">
               <div class="collection-cover">
                 
@@ -2297,7 +2309,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/0633241059b4260632af2bf">
               <div class="collection-cover">
                 
@@ -2334,7 +2346,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/57d322107228916857ddb4f">
               <div class="collection-cover">
                 
@@ -2396,7 +2408,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="心理" data-year="">
+          <li data-group="在读" data-categories="心理" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/614325a07273de5c614b852">
               <div class="collection-cover">
                 
@@ -2433,7 +2445,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/8cb322605e2c008cb4c4217">
               <div class="collection-cover">
                 
@@ -2470,7 +2482,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/80932490728bee3f80993c0">
               <div class="collection-cover">
                 
@@ -2507,7 +2519,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/56d325907203e8a856def7f">
               <div class="collection-cover">
                 
@@ -2544,7 +2556,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/42e32530813ab754dg015f23">
               <div class="collection-cover">
                 
@@ -2581,7 +2593,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/b8a320d071f1909cb8a36bc">
               <div class="collection-cover">
                 
@@ -2618,7 +2630,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/85432b007191874f8549b73">
               <div class="collection-cover">
                 
@@ -2655,7 +2667,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="社会文化" data-year="">
+          <li data-group="在读" data-categories="社会文化" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/843329f0728c8ee08434fb1">
               <div class="collection-cover">
                 
@@ -2692,7 +2704,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/5be328005d0ee15bed86cf9">
               <div class="collection-cover">
                 
@@ -2729,7 +2741,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/74a3220071cc19b474a4dec">
               <div class="collection-cover">
                 
@@ -2766,7 +2778,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/b9b32f20726d973cb9b2224">
               <div class="collection-cover">
                 
@@ -2803,7 +2815,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/ff4323b0813ab6e84g018832">
               <div class="collection-cover">
                 
@@ -2865,7 +2877,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="心理" data-year="">
+          <li data-group="读完" data-categories="心理" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/66832530721e777066806c9">
               <div class="collection-cover">
                 
@@ -2927,7 +2939,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="心理" data-year="">
+          <li data-group="在读" data-categories="心理" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/be932230813ab9941g010d2f">
               <div class="collection-cover">
                 
@@ -2964,7 +2976,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/402322c053a0a44020d6c2b">
               <div class="collection-cover">
                 
@@ -3026,7 +3038,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/ed432bc0813ab67dbg0102a7">
               <div class="collection-cover">
                 
@@ -3088,7 +3100,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="个人成长" data-year="">
+          <li data-group="读完" data-categories="个人成长" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/a10323b0813ab935dg0109cf">
               <div class="collection-cover">
                 
@@ -3150,7 +3162,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="生活百科" data-year="">
+          <li data-group="在读" data-categories="生活百科" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/654325107159a8ff65495cc">
               <div class="collection-cover">
                 
@@ -3187,7 +3199,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="医学健康" data-year="">
+          <li data-group="在读" data-categories="医学健康" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/12f326c0813ab8d88g015fdf">
               <div class="collection-cover">
                 
@@ -3224,7 +3236,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/cf2320d0725051c7cf2ae1d">
               <div class="collection-cover">
                 
@@ -3286,7 +3298,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="艺术" data-year="">
+          <li data-group="在读" data-categories="艺术" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/8b0323f05d04898b07d91de">
               <div class="collection-cover">
                 
@@ -3348,7 +3360,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="计算机" data-year="">
+          <li data-group="在读" data-categories="计算机" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/64e32bf071fd5a9164ece6b">
               <div class="collection-cover">
                 
@@ -3410,7 +3422,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="人物传记" data-year="">
+          <li data-group="在读" data-categories="人物传记" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/b6c32900813ab86d0g016d49">
               <div class="collection-cover">
                 
@@ -3447,7 +3459,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/74332030723f42a67435d66">
               <div class="collection-cover">
                 
@@ -3497,7 +3509,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/f2a329705e47b6f2aa5384a">
               <div class="collection-cover">
                 
@@ -3534,7 +3546,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/06b32460813ab6c24g018160">
               <div class="collection-cover">
                 
@@ -3571,7 +3583,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/7a832aa0720257487a88b34">
               <div class="collection-cover">
                 
@@ -3608,7 +3620,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/9d732c005c51699d70062f3">
               <div class="collection-cover">
                 
@@ -3645,7 +3657,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="政治军事" data-year="">
+          <li data-group="在读" data-categories="政治军事" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/e1232f3072024f83e1209ea">
               <div class="collection-cover">
                 
@@ -3682,7 +3694,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/9e9325f07198b61b9e9ba56">
               <div class="collection-cover">
                 
@@ -3719,7 +3731,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="政治军事" data-year="">
+          <li data-group="在读" data-categories="政治军事" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/1fd32bd0716403e81fd20d9">
               <div class="collection-cover">
                 
@@ -3756,7 +3768,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="文学" data-year="">
+          <li data-group="读完" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/39e323e0716a308739e70be">
               <div class="collection-cover">
                 
@@ -3818,7 +3830,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/b8232b307266288cb82c4fa">
               <div class="collection-cover">
                 
@@ -3855,7 +3867,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/34932b2058b19d34954a276">
               <div class="collection-cover">
                 
@@ -3905,7 +3917,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/e7132c00717f7922e71ffd1">
               <div class="collection-cover">
                 
@@ -3942,7 +3954,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/5b932070717ffc055b9d02e">
               <div class="collection-cover">
                 
@@ -4004,7 +4016,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/6da32f607161ce3b6da8911">
               <div class="collection-cover">
                 
@@ -4060,7 +4072,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="社会文化" data-year="">
+          <li data-group="在读" data-categories="社会文化" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/38e32600813ab6837g019009">
               <div class="collection-cover">
                 
@@ -4110,7 +4122,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="社会文化" data-year="">
+          <li data-group="在读" data-categories="社会文化" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/67632250813ab6d7bg014522">
               <div class="collection-cover">
                 
@@ -4172,7 +4184,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="人物传记" data-year="">
+          <li data-group="读完" data-categories="人物传记" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/1ca322105a6e471ca15b7fa">
               <div class="collection-cover">
                 
@@ -4234,7 +4246,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="历史" data-year="">
+          <li data-group="在读" data-categories="历史" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/c3f3245072051d0ec3f6df1">
               <div class="collection-cover">
                 
@@ -4271,7 +4283,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/53832260813ab6d64g01040c">
               <div class="collection-cover">
                 
@@ -4321,7 +4333,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="人物传记" data-year="">
+          <li data-group="在读" data-categories="人物传记" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/83c329e07166cdd783c051d">
               <div class="collection-cover">
                 
@@ -4383,7 +4395,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/5ce32e707198e43e5ce7fe4">
               <div class="collection-cover">
                 
@@ -4420,7 +4432,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/716320805d2344716703998">
               <div class="collection-cover">
                 
@@ -4457,7 +4469,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/f6532c4071d82aeef6505a8">
               <div class="collection-cover">
                 
@@ -4494,7 +4506,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="科学技术" data-year="">
+          <li data-group="在读" data-categories="科学技术" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/fb732f6071691b6efb7de4b">
               <div class="collection-cover">
                 
@@ -4531,7 +4543,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="文学" data-year="">
+          <li data-group="读完" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/cb332540721635d8cb3a2a5">
               <div class="collection-cover">
                 
@@ -4593,7 +4605,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="文学" data-year="">
+          <li data-group="读完" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/886326405debc4886a87a2f">
               <div class="collection-cover">
                 
@@ -4655,7 +4667,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/41f3285071db384b41fae8e">
               <div class="collection-cover">
                 
@@ -4717,7 +4729,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="哲学宗教" data-year="">
+          <li data-group="读完" data-categories="哲学宗教" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/c51324f0722dd399c51f4c8">
               <div class="collection-cover">
                 
@@ -4779,7 +4791,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/10a32d30813ab85f8g0175ac">
               <div class="collection-cover">
                 
@@ -4842,7 +4854,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/2ff32410726da6902ff40f0">
               <div class="collection-cover">
                 
@@ -4879,7 +4891,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="心理" data-year="">
+          <li data-group="读完" data-categories="心理" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d7d32d70722dd429d7d723d">
               <div class="collection-cover">
                 
@@ -4947,7 +4959,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/933320a07189bc019331638">
               <div class="collection-cover">
                 
@@ -5009,7 +5021,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/67c32c6071eb631467c3155">
               <div class="collection-cover">
                 
@@ -5071,7 +5083,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/077324d0722dd425077737a">
               <div class="collection-cover">
                 
@@ -5108,7 +5120,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/0d732d007260a7350d74926">
               <div class="collection-cover">
                 
@@ -5170,7 +5182,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/30d32b207208bda330d7487">
               <div class="collection-cover">
                 
@@ -5232,7 +5244,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="心理" data-year="">
+          <li data-group="在读" data-categories="心理" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/7cf32820726d92307cfc1b7">
               <div class="collection-cover">
                 
@@ -5269,7 +5281,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/7f432db0813ab7761g010921">
               <div class="collection-cover">
                 
@@ -5306,7 +5318,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="人物传记" data-year="">
+          <li data-group="在读" data-categories="人物传记" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/db432f6072341663db407bd">
               <div class="collection-cover">
                 
@@ -5343,7 +5355,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/c3b32c805e41e6c3b9eb04f">
               <div class="collection-cover">
                 
@@ -5380,7 +5392,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/3e932c1071d575893e98786">
               <div class="collection-cover">
                 
@@ -5442,7 +5454,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/bcf32a60719b2844bcf6a8c">
               <div class="collection-cover">
                 
@@ -5479,7 +5491,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="生活百科" data-year="">
+          <li data-group="在读" data-categories="生活百科" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d3332ed0719db137d33f055">
               <div class="collection-cover">
                 
@@ -5516,7 +5528,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/f963287058bf86f96cbb7c4">
               <div class="collection-cover">
                 
@@ -5553,7 +5565,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="艺术" data-year="">
+          <li data-group="在读" data-categories="艺术" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/e87327e0716b1a4ae872a6d">
               <div class="collection-cover">
                 
@@ -5615,7 +5627,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="文学" data-year="">
+          <li data-group="读完" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d9f32bf0729dcf98d9fccdb">
               <div class="collection-cover">
                 
@@ -5677,7 +5689,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/68132df05debc66819678d8">
               <div class="collection-cover">
                 
@@ -5727,7 +5739,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/7bd329e05debc57bdc79852">
               <div class="collection-cover">
                 
@@ -5764,7 +5776,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="计算机" data-year="">
+          <li data-group="在读" data-categories="计算机" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/db8329d071cc7f70db8a479">
               <div class="collection-cover">
                 
@@ -5826,7 +5838,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d69328a052a0b5d69c41e57">
               <div class="collection-cover">
                 
@@ -5863,7 +5875,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d1332ec07171eae9d130e0d">
               <div class="collection-cover">
                 
@@ -5925,7 +5937,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="科学技术" data-year="">
+          <li data-group="在读" data-categories="科学技术" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/ab9327b05d1035ab933b2e0">
               <div class="collection-cover">
                 
@@ -5962,7 +5974,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/9b7322f05cd6c69b7ac3317">
               <div class="collection-cover">
                 
@@ -5999,7 +6011,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="哲学宗教" data-year="">
+          <li data-group="在读" data-categories="哲学宗教" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/40a32b8072051bdb40a6b87">
               <div class="collection-cover">
                 
@@ -6062,7 +6074,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/03b326005d170703ba15f85">
               <div class="collection-cover">
                 
@@ -6124,7 +6136,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d683231071551cd5d686e0a">
               <div class="collection-cover">
                 
@@ -6186,7 +6198,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/92a325c0718cf30592a93e3">
               <div class="collection-cover">
                 
@@ -6242,7 +6254,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="精品小说" data-year="">
+          <li data-group="读完" data-categories="精品小说" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/3a832f705d0d1f3a8ec72ff">
               <div class="collection-cover">
                 
@@ -6304,7 +6316,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/684323505d10af6849e6c12">
               <div class="collection-cover">
                 
@@ -6341,7 +6353,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="文学" data-year="">
+          <li data-group="读完" data-categories="文学" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/f8832a20720c40caf885237">
               <div class="collection-cover">
                 
@@ -6404,7 +6416,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="文学" data-year="">
+          <li data-group="在读" data-categories="文学" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/d7b32380813ab7442g017dc9">
               <div class="collection-cover">
                 
@@ -6441,7 +6453,7 @@
             </template>
           </li>
         
-          <li data-groups="在读 有笔记" data-categories="计算机" data-year="">
+          <li data-group="在读" data-categories="计算机" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/c6332ff07191463ac6344e4">
               <div class="collection-cover">
                 
@@ -6503,7 +6515,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/a0532d80720439a9a055795">
               <div class="collection-cover">
                 
@@ -6540,7 +6552,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="经济理财" data-year="">
+          <li data-group="在读" data-categories="经济理财" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/af132b10717c563aaf1555f">
               <div class="collection-cover">
                 
@@ -6577,7 +6589,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="心理" data-year="">
+          <li data-group="在读" data-categories="心理" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/65e328b05e10e265eb76e03">
               <div class="collection-cover">
                 
@@ -6614,7 +6626,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="个人成长" data-year="">
+          <li data-group="在读" data-categories="个人成长" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/38c327807165a2aa38c3323">
               <div class="collection-cover">
                 
@@ -6651,7 +6663,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/f7d322b052a10bf7dc71a92">
               <div class="collection-cover">
                 
@@ -6688,7 +6700,7 @@
             </template>
           </li>
         
-          <li data-groups="在读" data-categories="精品小说" data-year="">
+          <li data-group="在读" data-categories="精品小说" data-year="">
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/57e324b05d047c57ebe463e">
               <div class="collection-cover">
                 
@@ -6725,7 +6737,7 @@
             </template>
           </li>
         
-          <li data-groups="读完 有笔记" data-categories="人物传记" data-year="">
+          <li data-group="读完" data-categories="人物传记" data-year="" data-noted>
             <a class="collection-entry" aria-haspopup="dialog" target="_blank" rel="noopener" href="https://weread.qq.com/web/reader/cd732d70718db043cd73bb3">
               <div class="collection-cover">
                 
