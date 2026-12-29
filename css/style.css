@@ -2288,6 +2288,16 @@ html {
 .collection-filters:not([hidden]) button:hover {
   color: var(--color-text);
 }
+@media (max-width: 440px) {
+  .collection-filters:not([hidden]):has([name=kind]) {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+  .collection-filters:not([hidden]):has([name=kind]) button {
+    grid-column: 3;
+  }
+}
 @media (max-width: 380px) {
   .collection-filters:not([hidden]) {
     gap: 6px;

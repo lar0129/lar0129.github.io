@@ -6,7 +6,7 @@
   const search = controls.querySelector('[type="search"]');
   const toggle = controls.querySelector('.collection-toggle');
   const filters = controls.querySelector('.collection-filters');
-  const { group, year, noted } = filters.elements;
+  const { kind, group, year, noted } = filters.elements;
   const filterCount = controls.querySelector('.filter-count');
   const empty = document.querySelector('.collection-empty');
   const dialog = document.querySelector('.collection-detail');
@@ -15,7 +15,8 @@
   const items = [...grid.children].map(element => ({
     element,
     categories: element.dataset.categories.split(' '),
-    text: (element.textContent + element.querySelector('template').content.textContent).toLowerCase()
+    text: [element.dataset.aliases, element.textContent, element.querySelector('template').content.textContent]
+      .join(' ').toLowerCase()
   }));
 
   document.querySelectorAll('.collection-cover img').forEach(image => {
@@ -31,11 +32,12 @@
   function filter() {
     const category = types.querySelector('[aria-pressed="true"]').value;
     const query = search.value.trim().toLowerCase();
-    const active = [group.value, year?.value, noted?.checked].filter(Boolean).length;
+    const active = [kind?.value, group.value, year?.value, noted?.checked].filter(Boolean).length;
     filterCount.textContent = active || '';
     let count = 0;
     for (const { element, text, categories } of items) {
       element.hidden = (category && !categories.includes(category)) ||
+        (kind?.value && kind.value !== element.dataset.kind) ||
         (group.value && group.value !== element.dataset.group) ||
         (year?.value && year.value !== element.dataset.year) ||
         (noted?.checked && !element.hasAttribute('data-noted')) || !text.includes(query);
@@ -61,6 +63,8 @@
     filter();
   }));
   controls.addEventListener('input', filter);
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (initialQuery) search.value = initialQuery;
   controls.hidden = false;
   filter();
 
