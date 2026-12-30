@@ -6,7 +6,7 @@
   const search = controls.querySelector('[type="search"]');
   const toggle = controls.querySelector('.collection-toggle');
   const filters = controls.querySelector('.collection-filters');
-  const { kind, group, year, noted } = filters.elements;
+  const { kind, group, year, noted, order, completed } = filters.elements;
   const filterCount = controls.querySelector('.filter-count');
   const empty = document.querySelector('.collection-empty');
   const dialog = document.querySelector('.collection-detail');
@@ -18,6 +18,7 @@
     text: [element.dataset.aliases, element.textContent, element.querySelector('template').content.textContent]
       .join(' ').toLowerCase()
   }));
+  let sortedByTitle = false;
 
   document.querySelectorAll('.collection-cover img').forEach(image => {
     function showTitle() {
@@ -32,11 +33,18 @@
   function filter() {
     const category = types.querySelector('[aria-pressed="true"]').value;
     const query = search.value.trim().toLowerCase();
-    const active = [kind?.value, group.value, year?.value, noted?.checked].filter(Boolean).length;
+    const active = [kind?.value, group.value, year?.value, noted?.checked, order?.value, completed?.checked].filter(Boolean).length;
     filterCount.textContent = active || '';
+    if (order && sortedByTitle !== (order.value === 'title')) {
+      sortedByTitle = order.value === 'title';
+      const byTitle = (a, b) => a.element.dataset.title.localeCompare(b.element.dataset.title, 'zh-CN');
+      const sorted = sortedByTitle ? [...items].sort(byTitle) : items;
+      grid.append(...sorted.map(item => item.element));
+    }
     let count = 0;
     for (const { element, text, categories } of items) {
       element.hidden = (category && !categories.includes(category)) ||
+        (completed?.checked && !element.hasAttribute('data-completed')) ||
         (kind?.value && kind.value !== element.dataset.kind) ||
         (group.value && group.value !== element.dataset.group) ||
         (year?.value && year.value !== element.dataset.year) ||
@@ -80,7 +88,13 @@
     if (!entry || !dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const detail = entry.nextElementSibling.content.cloneNode(true);
-    detail.querySelector('.detail-heading').prepend(entry.querySelector('.collection-cover').cloneNode(true));
+    const cover = entry.querySelector('.collection-cover').cloneNode(true);
+    const poster = cover.querySelector('img');
+    if (poster) {
+      poster.loading = 'eager';
+      poster.decoding = 'sync';
+    }
+    detail.querySelector('.detail-heading').prepend(cover);
     body.replaceChildren(detail);
     dialog.showModal();
     body.scrollTop = 0;

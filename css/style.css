@@ -1032,6 +1032,19 @@ html {
     font-size: 20px;
   }
 }
+@media (max-width: 359px) {
+  .navbar {
+    padding: 0 6px;
+    gap: 7px;
+  }
+  .navbar .navbar-tools {
+    gap: 4px;
+  }
+  .navbar .navbar-tools button {
+    min-width: 18px;
+    font-size: 18px;
+  }
+}
 .paginator {
   text-align: center;
   margin-bottom: 30px;
@@ -2175,9 +2188,15 @@ html {
 .collection-types:not(.expanded) :nth-child(n+8 of [aria-pressed=false]) {
   display: none;
 }
+.collection-types:not(:has(:nth-child(n+8 of [aria-pressed=false]))) .collection-more {
+  display: none;
+}
 @media (max-width: 1120px) {
   .collection-types:not(.expanded) :nth-child(n+6 of [aria-pressed=false]) {
     display: none;
+  }
+  .collection-types:has(:nth-child(n+6 of [aria-pressed=false])) .collection-more {
+    display: block;
   }
 }
 @media (max-width: 576px) {
@@ -2187,6 +2206,58 @@ html {
   }
   .collection-types:not(.expanded) :nth-child(n+4 of [aria-pressed=false]) {
     display: none;
+  }
+  .collection-types:has(:nth-child(n+4 of [aria-pressed=false])) .collection-more {
+    display: block;
+  }
+}
+.collection-games .game-achievements {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.collection-games [data-completed] .game-achievements {
+  color: #ae750c;
+}
+.collection-games [data-completed] .game-achievements svg {
+  fill: #f6c35b;
+}
+.collection-games .game-progress {
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 210px;
+  height: 6px;
+  accent-color: #d69a26;
+}
+.collection-games .collection-cover {
+  aspect-ratio: 2/3;
+}
+.collection-games .game-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.collection-games .game-platform {
+  color: var(--color-text);
+  font-family: 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 0.95em;
+}
+.collection-games .collection-meta {
+  flex-wrap: wrap;
+  font-size: clamp(12px, 1.1vw, 14px);
+  opacity: 1;
+}
+.collection-games .collection-tags:not(:has(.substr-1:not(:empty))) {
+  display: none;
+}
+@media (max-width: 440px) {
+  .collection-games .collection-filters:not([hidden]):has([name=kind]) {
+    display: flex;
+    gap: 0 16px;
   }
 }
 .collection-tools,
