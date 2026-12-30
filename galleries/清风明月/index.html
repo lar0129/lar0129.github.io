@@ -1,10 +1,11 @@
 
 
+
 <!DOCTYPE html>
 <html lang="zh-CN" color-mode=light>
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>清风明月 - 安然无恙</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -42,19 +43,6 @@
 
   
 
-  
-    
-      
-        
-        
-<link rel="stylesheet" href="/lib/highlight/xcode.min.css" name="highlight-style" mode="light">
-
-      
-        
-        
-<link rel="stylesheet" href="/lib/highlight/solarized-dark.min.css" name="highlight-style" mode="dark">
-
-      
   
 
   <script>
@@ -241,125 +229,98 @@
 
   
   
-
-
 <main id="main">
   <section class="gallery container">
     <header class="header">
   <h1 class="header-title">清风明月</h1>
   <p class="header-subtitle">瞎拍拍</p>
 </header>
-    <div id="wrap" class="waterfallWrap" default-type="waterfall" default-col="3">
-      <a data-fancybox="images" style=width:33.333333333333336% target="_blank" rel="noopener" href="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" class="item"><img src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" alt="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" loading="eager" decoding="async" /></a><a data-fancybox="images" style=width:33.333333333333336% target="_blank" rel="noopener" href="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/DSCF1411.JPG" class="item"><img src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/DSCF1411.JPG" alt="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/DSCF1411.JPG" loading="eager" decoding="async" /></a>
+    <div id="wrap" class="waterfallWrap">
+      
+        <a data-fancybox="images" target="_blank" rel="noopener" href="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" class="item">
+          <img decoding="async" loading="eager" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image%2Fresize%2Cw_960%2Fquality%2Cq_85%2Fformat%2Cwebp" alt="清风明月 · 1"
+               width="1239" height="1239">
+        </a>
+      
+        <a data-fancybox="images" target="_blank" rel="noopener" href="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/DSCF1411.JPG" class="item">
+          <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/DSCF1411.JPG?x-oss-process=image%2Fresize%2Cw_960%2Fquality%2Cq_85%2Fformat%2Cwebp" alt="清风明月 · 2"
+               width="6240" height="3512">
+        </a>
+      
     </div>
   </section>
 </main>
 
 <script>
-  var gap = 10;
-  var items = document.getElementsByClassName('item');
-  var wrap = document.getElementById("wrap");
-
-  window.onload = function () {
-    waterFall();
-  }
-
-  window.onresize = function () {
-    setTimeout(() => {
-      waterFall();
-    }, 1000)
-  }
-
-  function waterFall() {
-    if (!(wrap.getAttribute('default-type') === 'waterfall')) return;
-    var wrapWidth = getClientWidth();
-    var columns;
-    if(wrapWidth < 768 && wrapWidth >= 576) {
-      columns = 2;
-    } else if (wrapWidth < 576) {
-      columns = 1;
+  (() => {
+    const wrap = document.getElementById('wrap');
+    const items = [...wrap.children];
+    const gap = 10;
+    function layout() {
+      const width = wrap.clientWidth;
+      const columns = width < 576 ? 1 : width < 768 ? 2 : 3;
+      const columnWidth = (width - gap * (columns - 1)) / columns;
+      const heights = Array(columns).fill(0);
+      for (const item of items) item.style.width = columnWidth + 'px';
+      const sizes = items.map(item => item.getBoundingClientRect().height);
+      items.forEach((item, index) => {
+        const column = heights.indexOf(Math.min(...heights));
+        item.style.left = (columnWidth + gap) * column + 'px';
+        item.style.top = heights[column] + 'px';
+        heights[column] += sizes[index] + gap;
+      });
+      wrap.style.height = Math.max(0, ...heights) + 'px';
+    }
+    layout();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(layout);
+      items.forEach(item => observer.observe(item));
     } else {
-      columns = parseInt(wrap.getAttribute('default-col'));
+      wrap.addEventListener('load', layout, true);
     }
-    rerenderImage(columns, wrapWidth);
-  }
-
-  function rerenderImage(col, pageWidth) {
-    var arr = [];
-    var maxHeight = 0;
-    const itemWidth = (100 / col) + '%';
-    for (var i = 0;i < items.length; i++){
-      if (i < col) {
-        items[i].style.top = 0;
-        items[i].style.left = (pageWidth / col  + gap) * i + 'px';
-        items[i].style.width = itemWidth;
-        arr.push(items[i].offsetHeight);
-      } else {
-        var minHeight = arr[0];
-        var index = 0;
-        for (var j = 0; j < arr.length; j++) {
-          if (minHeight > arr[j]) {
-            minHeight = arr[j];
-            index = j;
-          } 
-        }
-        items[i].style.top = arr[index] + gap + 'px';
-        items[i].style.left = items[index].offsetLeft + 'px';
-        items[i].style.width = itemWidth;
-        arr[index] = arr[index] + items[i].offsetHeight + gap;
-      }
-    }
-    for (var m = 0; m < arr.length; m++) {
-      if (maxHeight < arr[m]) {
-        maxHeight = arr[m];
-      } 
-    }
-    wrap.style.height = maxHeight + 'px';
-  }
-
-  function getClientWidth() {
-    return wrap.getBoundingClientRect().width;
-  }
+    window.addEventListener('resize', layout);
+  })();
 </script>
+
 
   
 
 <footer class="footer">
   <div class="footer-social"><a 
-        href="tencent://message/?Menu=yes&uin=1538618464 "
-        target="_blank"
+        href="tencent://message/?Menu=yes&uin=1538618464"
+        target="_blank" rel="noopener noreferrer" aria-label="qq"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#12B7F5'" 
+        onMouseOver="this.style.color='#12B7F5'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconQQ "></i>
+          <i class="iconfont iconQQ"></i>
       </a><a 
-        href="javascript:; "
-        target="_blank"
+        href="https://lar-main.oss-cn-shanghai.aliyuncs.com/page/vx.JPG"
+        target="_blank" rel="noopener noreferrer" aria-label="wechat"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#09BB07'" 
+        onMouseOver="this.style.color='#09BB07'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconwechat-fill "></i>
+          <i class="iconfont iconwechat-fill"></i>
       </a><a 
-        href="https://www.instagram.com/aaron_lianganran/ "
-        target="_blank"
+        href="https://www.instagram.com/aaron_lianganran/"
+        target="_blank" rel="noopener noreferrer" aria-label="instagram"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#DA2E76'" 
+        onMouseOver="this.style.color='#DA2E76'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconinstagram "></i>
+          <i class="iconfont iconinstagram"></i>
       </a><a 
-        href="https://github.com/lar0129/lar0129.github.io "
-        target="_blank"
+        href="https://github.com/lar0129/"
+        target="_blank" rel="noopener noreferrer" aria-label="GitHub"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#9f7be1'" 
+        onMouseOver="this.style.color='#9f7be1'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  icongithub-fill "></i>
+          <i class="iconfont icongithub-fill"></i>
       </a><a 
-        href="mailto:aaron.anranliang@gmail.com "
-        target="_blank"
+        href="mailto:aaron.anranliang@gmail.com"
+        target="_blank" rel="noopener noreferrer" aria-label="email"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#DA2E76'" 
+        onMouseOver="this.style.color='#DA2E76'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconmail "></i>
+          <i class="iconfont iconmail"></i>
       </a></div>
   
     <div class="footer-copyright">Created by Anran with 💗 <br> <p>Powered by <a target="_blank" href="https://hexo.io">Hexo</a> theme - <a target="_blank" href="https://github.com/izhaoo/hexo-theme-zhaoo">zhaoo</a></p> @2022-2024</div>
@@ -406,17 +367,13 @@
 
   <script>
     (function () {
+      if (location.hostname !== "lianganran.top") return;
       var bp = document.createElement('script');
-      var curProtocol = window.location.protocol.split(':')[0];
-      if (curProtocol === 'https') {
-        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-      } else {
-        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-      }
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(bp, s);
+      bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      document.head.appendChild(bp);
     })();
   </script>
+
 
 
 

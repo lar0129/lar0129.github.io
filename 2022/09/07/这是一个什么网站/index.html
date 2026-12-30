@@ -1,17 +1,18 @@
 
 
+
 <!DOCTYPE html>
 <html lang="zh-CN" color-mode=light>
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>这是一个什么网站 - 安然无恙</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="google" content="notranslate" />
   <meta name="keywords" content=", 意义">
-  <meta name="description" content="English Website: lianganran...">
+  <meta name="description" content="English Website: en.liangan...">
   <meta name="author" content="Anran Liang">
   <link rel="icon" href="/images/icons/icon-16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="/images/icons/icon-32.png" type="image/png" sizes="32x32">
@@ -37,24 +38,7 @@
   
 
   
-    
-<link rel="stylesheet" href="/lib/fancybox/fancybox.css">
 
-  
-
-  
-    
-      
-        
-        
-<link rel="stylesheet" href="/lib/highlight/xcode.min.css" name="highlight-style" mode="light">
-
-      
-        
-        
-<link rel="stylesheet" href="/lib/highlight/solarized-dark.min.css" name="highlight-style" mode="dark">
-
-      
   
 
   <script>
@@ -62,7 +46,7 @@
     var ZHAOO = window.ZHAOO || {};
     CONFIG = {
       isHome: false,
-      fancybox: true,
+      fancybox: false,
       pjax: false,
       loading: {
         gif: '/images/theme/loading.gif',
@@ -255,14 +239,14 @@
     <div class="head-info">
       <span class="post-info-item"><i class="iconfont iconcalendar"></i>九月 07, 2022</span>
       
-      <span class="post-info-item"><i class="iconfont iconfont-size"></i>549</span>
+      <span class="post-info-item"><i class="iconfont iconfont-size"></i>539</span>
     </div>
   </div>
 </section>
     <section class="main">
       <section class="content">
         
-          <p><p>English Website: <a target="_blank" rel="noopener" href="https://www.lianganran.top/scholar">lianganran.top&#x2F;scholar</a></p></p>
+          <p><p>English Website: <a target="_blank" rel="noopener" href="https://en.lianganran.top/">en.lianganran.top</a></p></p>
         
         <h1 id="意义"><a href="#意义" class="headerlink" title="意义"></a>意义</h1><p>这是一个Aaron（安然）的个人网站。记录一些学习笔记（计算机、数学），一些随想，一些帮助我理清思绪的文字，一些照片。</p>
 <p>右上角进入菜单。随时可能关闭，也可能一直开下去。</p>
@@ -294,12 +278,13 @@
       
         <section class="comments">
   
-    <div class="btn" id="comments-btn">查看评论</div>
+    <button type="button" class="btn" id="comments-btn">查看评论</button>
   
   
 <div id="waline"></div>
 <script>
   (function () {
+    var serverURL = "https://blog-comment-d3gp8fivf3f335222-1318341780.ap-shanghai.app.tcloudbase.com/waline";
     var initialized = false;
     var clientPromise;
     var buttonMode = true;
@@ -308,9 +293,9 @@
       if (clientPromise) return clientPromise;
       var stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = 'https://unpkg.com/@waline/client@3.15.2/dist/waline.css';
+      stylesheet.href = "/lib/waline/3.15.2/waline.css";
       var script = document.createElement('script');
-      script.src = 'https://unpkg.com/@waline/client@3.15.2/dist/waline.umd.js';
+      script.src = "/lib/waline/3.15.2/waline.umd.js";
       script.async = true;
       var resources = [stylesheet, script];
 
@@ -332,14 +317,15 @@
       if (initialized) return;
       if (button) {
         button.textContent = '正在加载评论…';
-        button.style.pointerEvents = 'none';
+        button.disabled = true;
       }
 
       loadClient().then(function () {
         if (initialized) return;
         window.Waline.init({
           el: '#waline',
-          serverURL: "https://blog-comment-d3gp8fivf3f335222-1318341780.ap-shanghai.app.tcloudbase.com/waline",
+          serverURL: serverURL,
+          emoji: [new URL("/lib/waline/emojis-1.1.0/weibo", location.href).href],
           placeholder: "畅所欲言！",
           avatar: "mp",
           pageSize: 10,
@@ -350,7 +336,7 @@
       }).catch(function () {
         if (button) {
           button.textContent = '评论加载失败，点击重试';
-          button.style.pointerEvents = '';
+          button.disabled = false;
         } else {
           document.getElementById('waline').textContent = '评论暂时无法加载，请稍后刷新重试。';
         }
@@ -360,7 +346,27 @@
     var bind = function () {
       var button = buttonMode && document.getElementById('comments-btn');
       if (button) {
-        button.addEventListener('click', function () { initWaline(button); });
+        // Prepare the static files near the end of a post. Only a click reads comments.
+        var observer;
+        function prepare() {
+          if (observer) observer.disconnect();
+          var connection = document.createElement('link');
+          connection.rel = 'preconnect';
+          connection.href = new URL(serverURL, location.href).origin;
+          connection.crossOrigin = 'anonymous';
+          document.head.appendChild(connection);
+          loadClient().catch(function () { /* A click will retry. */ });
+        }
+        if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+          observer = new IntersectionObserver(function (entries) {
+            if (entries.some(function (entry) { return entry.isIntersecting; })) prepare();
+          }, { rootMargin: '700px 0px' });
+          observer.observe(button);
+        }
+        button.addEventListener('click', function () {
+          if (observer) observer.disconnect();
+          initWaline(button);
+        });
       } else {
         initWaline();
       }
@@ -397,40 +403,40 @@
 
 <footer class="footer">
   <div class="footer-social"><a 
-        href="tencent://message/?Menu=yes&uin=1538618464 "
-        target="_blank"
+        href="tencent://message/?Menu=yes&uin=1538618464"
+        target="_blank" rel="noopener noreferrer" aria-label="qq"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#12B7F5'" 
+        onMouseOver="this.style.color='#12B7F5'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconQQ "></i>
+          <i class="iconfont iconQQ"></i>
       </a><a 
-        href="javascript:; "
-        target="_blank"
+        href="https://lar-main.oss-cn-shanghai.aliyuncs.com/page/vx.JPG"
+        target="_blank" rel="noopener noreferrer" aria-label="wechat"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#09BB07'" 
+        onMouseOver="this.style.color='#09BB07'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconwechat-fill "></i>
+          <i class="iconfont iconwechat-fill"></i>
       </a><a 
-        href="https://www.instagram.com/aaron_lianganran/ "
-        target="_blank"
+        href="https://www.instagram.com/aaron_lianganran/"
+        target="_blank" rel="noopener noreferrer" aria-label="instagram"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#DA2E76'" 
+        onMouseOver="this.style.color='#DA2E76'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconinstagram "></i>
+          <i class="iconfont iconinstagram"></i>
       </a><a 
-        href="https://github.com/lar0129/lar0129.github.io "
-        target="_blank"
+        href="https://github.com/lar0129/"
+        target="_blank" rel="noopener noreferrer" aria-label="GitHub"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#9f7be1'" 
+        onMouseOver="this.style.color='#9f7be1'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  icongithub-fill "></i>
+          <i class="iconfont icongithub-fill"></i>
       </a><a 
-        href="mailto:aaron.anranliang@gmail.com "
-        target="_blank"
+        href="mailto:aaron.anranliang@gmail.com"
+        target="_blank" rel="noopener noreferrer" aria-label="email"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#DA2E76'" 
+        onMouseOver="this.style.color='#DA2E76'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconmail "></i>
+          <i class="iconfont iconmail"></i>
       </a></div>
   
     <div class="footer-copyright">Created by Anran with 💗 <br> <p>Powered by <a target="_blank" href="https://hexo.io">Hexo</a> theme - <a target="_blank" href="https://github.com/izhaoo/hexo-theme-zhaoo">zhaoo</a></p> @2022-2024</div>
@@ -460,8 +466,6 @@
 
 
 
-  <script defer src="/lib/fancybox/fancybox.js"></script>
-
 
 
 
@@ -477,17 +481,13 @@
 
   <script>
     (function () {
+      if (location.hostname !== "lianganran.top") return;
       var bp = document.createElement('script');
-      var curProtocol = window.location.protocol.split(':')[0];
-      if (curProtocol === 'https') {
-        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-      } else {
-        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-      }
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(bp, s);
+      bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      document.head.appendChild(bp);
     })();
   </script>
+
 
 
 

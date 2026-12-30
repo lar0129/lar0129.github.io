@@ -1,10 +1,11 @@
 
 
+
 <!DOCTYPE html>
 <html lang="zh-CN" color-mode=light>
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>游戏 - 安然无恙</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -37,24 +38,7 @@
   
 
   
-    
-<link rel="stylesheet" href="/lib/fancybox/fancybox.css">
 
-  
-
-  
-    
-      
-        
-        
-<link rel="stylesheet" href="/lib/highlight/xcode.min.css" name="highlight-style" mode="light">
-
-      
-        
-        
-<link rel="stylesheet" href="/lib/highlight/solarized-dark.min.css" name="highlight-style" mode="dark">
-
-      
   
 
   <script>
@@ -62,7 +46,7 @@
     var ZHAOO = window.ZHAOO || {};
     CONFIG = {
       isHome: false,
-      fancybox: true,
+      fancybox: false,
       pjax: false,
       loading: {
         gif: '/images/theme/loading.gif',
@@ -5126,40 +5110,40 @@
 
 <footer class="footer">
   <div class="footer-social"><a 
-        href="tencent://message/?Menu=yes&uin=1538618464 "
-        target="_blank"
+        href="tencent://message/?Menu=yes&uin=1538618464"
+        target="_blank" rel="noopener noreferrer" aria-label="qq"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#12B7F5'" 
+        onMouseOver="this.style.color='#12B7F5'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconQQ "></i>
+          <i class="iconfont iconQQ"></i>
       </a><a 
-        href="javascript:; "
-        target="_blank"
+        href="https://lar-main.oss-cn-shanghai.aliyuncs.com/page/vx.JPG"
+        target="_blank" rel="noopener noreferrer" aria-label="wechat"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#09BB07'" 
+        onMouseOver="this.style.color='#09BB07'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconwechat-fill "></i>
+          <i class="iconfont iconwechat-fill"></i>
       </a><a 
-        href="https://www.instagram.com/aaron_lianganran/ "
-        target="_blank"
+        href="https://www.instagram.com/aaron_lianganran/"
+        target="_blank" rel="noopener noreferrer" aria-label="instagram"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#DA2E76'" 
+        onMouseOver="this.style.color='#DA2E76'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconinstagram "></i>
+          <i class="iconfont iconinstagram"></i>
       </a><a 
-        href="https://github.com/lar0129/lar0129.github.io "
-        target="_blank"
+        href="https://github.com/lar0129/"
+        target="_blank" rel="noopener noreferrer" aria-label="GitHub"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#9f7be1'" 
+        onMouseOver="this.style.color='#9f7be1'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  icongithub-fill "></i>
+          <i class="iconfont icongithub-fill"></i>
       </a><a 
-        href="mailto:aaron.anranliang@gmail.com "
-        target="_blank"
+        href="mailto:aaron.anranliang@gmail.com"
+        target="_blank" rel="noopener noreferrer" aria-label="email"
         class="footer-social-item"
-        onMouseOver="this.style.color= '#DA2E76'" 
+        onMouseOver="this.style.color='#DA2E76'" 
         onMouseOut="this.style.color='#33333D'">
-          <i class="iconfont  iconmail "></i>
+          <i class="iconfont iconmail"></i>
       </a></div>
   
     <div class="footer-copyright">Created by Anran with 💗 <br> <p>Powered by <a target="_blank" href="https://hexo.io">Hexo</a> theme - <a target="_blank" href="https://github.com/izhaoo/hexo-theme-zhaoo">zhaoo</a></p> @2022-2024</div>
@@ -5189,8 +5173,6 @@
 
 
 
-  <script defer src="/lib/fancybox/fancybox.js"></script>
-
 
 
 
@@ -5206,17 +5188,13 @@
 
   <script>
     (function () {
+      if (location.hostname !== "lianganran.top") return;
       var bp = document.createElement('script');
-      var curProtocol = window.location.protocol.split(':')[0];
-      if (curProtocol === 'https') {
-        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-      } else {
-        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-      }
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(bp, s);
+      bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+      document.head.appendChild(bp);
     })();
   </script>
+
 
 
 

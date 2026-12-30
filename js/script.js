@@ -369,7 +369,7 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
     action.loading();
     CONFIG.fab.enable && action.fab();
     action.navbar();
-    action.preview();
+    if (document.querySelector(".preview")) action.preview();
     CONFIG.fancybox && action.fancybox();
     CONFIG.pjax && action.pjax();
     CONFIG.donate.enable && action.donate();
