@@ -950,9 +950,8 @@ body input {
 }
 @media (max-width: 576px) {
   .menu {
-    flex: 1;
-    gap: 0;
-    justify-content: space-between;
+    margin-left: auto;
+    gap: clamp(10px, 3.5vw, 16px);
     font-size: clamp(13px, 4vw, 16px);
   }
 }
