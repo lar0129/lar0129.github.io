@@ -18,7 +18,12 @@
     text: [element.dataset.aliases, element.textContent, element.querySelector('template').content.textContent]
       .join(' ').toLowerCase()
   }));
-  let sortedByTitle = false;
+  let currentOrder = '';
+  const sorters = {
+    title: (a, b) => a.element.dataset.title.localeCompare(b.element.dataset.title, 'zh-CN'),
+    time: (a, b) => b.element.dataset.seconds - a.element.dataset.seconds,
+    solo: (a, b) => Number(a.categories.includes('多人')) - Number(b.categories.includes('多人'))
+  };
 
   document.querySelectorAll('.collection-cover img').forEach(image => {
     function showTitle() {
@@ -35,10 +40,9 @@
     const query = search.value.trim().toLowerCase();
     const active = [kind?.value, group.value, year?.value, noted?.checked, order?.value, completed?.checked].filter(Boolean).length;
     filterCount.textContent = active || '';
-    if (order && sortedByTitle !== (order.value === 'title')) {
-      sortedByTitle = order.value === 'title';
-      const byTitle = (a, b) => a.element.dataset.title.localeCompare(b.element.dataset.title, 'zh-CN');
-      const sorted = sortedByTitle ? [...items].sort(byTitle) : items;
+    if (order && currentOrder !== order.value) {
+      currentOrder = order.value;
+      const sorted = currentOrder ? [...items].sort(sorters[currentOrder]) : items;
       grid.append(...sorted.map(item => item.element));
     }
     let count = 0;
