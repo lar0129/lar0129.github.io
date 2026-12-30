@@ -921,13 +921,15 @@ body input {
   font-size: clamp(16px, 1.15vw, 18px);
   white-space: nowrap;
 }
-.menu a {
+.menu > li > a,
+.menu summary {
   display: block;
   position: relative;
   line-height: 44px;
   color: inherit;
 }
-.menu a::after {
+.menu > li > a::after,
+.menu summary::after {
   content: '';
   position: absolute;
   left: 0;
@@ -938,8 +940,12 @@ body input {
   transform: scaleX(0);
   transition: transform 0.2s;
 }
-.menu a:hover::after,
-.menu a[aria-current]::after {
+.menu > li > a:hover::after,
+.menu summary:hover::after,
+.menu > li > a[aria-current]::after,
+.menu summary[aria-current]::after,
+.menu > li > a.current::after,
+.menu summary.current::after {
   transform: scaleX(1);
 }
 @media (max-width: 576px) {
@@ -947,8 +953,64 @@ body input {
     flex: 1;
     gap: 0;
     justify-content: space-between;
-    font-size: clamp(12px, 3.5vw, 15px);
+    font-size: clamp(13px, 4vw, 16px);
   }
+}
+.menu details {
+  position: relative;
+}
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  padding-right: 15px;
+}
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+.menu summary::before {
+  content: '';
+  position: absolute;
+  right: 1px;
+  top: 18px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.menu details[open] > summary::before {
+  top: 21px;
+  transform: rotate(225deg);
+}
+.menu .submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 110px;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 15px;
+  color: var(--color-text);
+  text-shadow: none;
+  background: var(--color-background);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.15), 0 0 0 1px rgba(128,128,128,0.14);
+  border-radius: 10px;
+}
+.menu .submenu a {
+  display: block;
+  line-height: 42px;
+  border-radius: 6px;
+  color: inherit;
+}
+.menu .submenu a:hover,
+.menu .submenu a:focus-visible,
+.menu .submenu a[aria-current] {
+  background: rgba(128,128,128,0.13);
 }
 html {
   scroll-padding-top: 60px;
@@ -1101,10 +1163,10 @@ html {
 .preview .preview-image .preview-overlay {
   position: absolute;
   bottom: -1px;
-  left: -100vw;
+  left: 0;
   right: 0;
   z-index: 50;
-  filter: drop-shadow(var(--color-background) 100vw 0px);
+  overflow: hidden;
 }
 .preview .preview-image .preview-overlay .preview-waves {
   position: relative;
@@ -1122,6 +1184,11 @@ html {
 }
 .preview .preview-image .preview-overlay .preview-parallax > use {
   animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview .preview-image .preview-overlay .preview-parallax > use {
+    animation: none;
+  }
 }
 .preview .preview-image .preview-overlay .preview-parallax > use:nth-child(1) {
   animation-delay: -2s;

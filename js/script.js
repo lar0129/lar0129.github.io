@@ -210,6 +210,36 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
     },
     navbar: function () {
       var $navbar = $(".navbar");
+      const menus = [...document.querySelectorAll('.menu details')];
+      function closeOthers(keep) {
+        for (const menu of menus) if (menu !== keep) menu.open = false;
+      }
+      for (const menu of menus) {
+        const trigger = menu.querySelector('summary');
+        let leaveTimer;
+        menu.addEventListener('pointerenter', event => {
+          if (event.pointerType !== 'mouse') return;
+          clearTimeout(leaveTimer);
+          closeOthers(menu);
+          menu.open = true;
+        });
+        menu.addEventListener('pointerleave', event => {
+          if (event.pointerType === 'mouse') leaveTimer = setTimeout(() => { menu.open = false; }, 140);
+        });
+        trigger.addEventListener('click', event => {
+          closeOthers(menu);
+          if (event.pointerType === 'mouse' && menu.open) event.preventDefault();
+        });
+        menu.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            trigger.focus();
+          }
+        });
+      }
+      document.addEventListener('pointerdown', event => closeOthers(event.target.closest('.menu details')));
+      document.addEventListener('focusin', event => closeOthers(event.target.closest('.menu details')));
+      window.addEventListener("pagehide", () => closeOthers());
       var hasPreview = $(".preview-image").length > 0;
       function updateNavbar() {
         var scrolled = window.scrollY > 60;
@@ -344,7 +374,7 @@ console.log("%c Github %c", "background:#333333; color:#ffffff", "", "https://gi
     CONFIG.pjax && action.pjax();
     CONFIG.donate.enable && action.donate();
     CONFIG.carrier.enable && action.carrier();
-    CONFIG.qrcode.enable && action.qrcode();
+    if (CONFIG.qrcode.enable) $(".j-navbar-qrcode").one("click", action.qrcode);
     CONFIG.toc.enable && action.toc();
     CONFIG.scrollbar.type === 'simple' && action.scrollbar();
     CONFIG.notification.enable && action.notification();

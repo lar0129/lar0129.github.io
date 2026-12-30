@@ -22,7 +22,7 @@
   const sorters = {
     title: (a, b) => a.element.dataset.title.localeCompare(b.element.dataset.title, 'zh-CN'),
     time: (a, b) => b.element.dataset.seconds - a.element.dataset.seconds,
-    solo: (a, b) => Number(a.categories.includes('多人')) - Number(b.categories.includes('多人'))
+    recent: (a, b) => a.element.dataset.recent - b.element.dataset.recent || b.element.dataset.seconds - a.element.dataset.seconds
   };
 
   document.querySelectorAll('.collection-cover img').forEach(image => {

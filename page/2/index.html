@@ -43,10 +43,6 @@
   
 
   
-    
-<link rel="stylesheet" href="/lib/fancybox/fancybox.css">
-
-  
 
   
     
@@ -68,7 +64,7 @@
     var ZHAOO = window.ZHAOO || {};
     CONFIG = {
       isHome: true,
-      fancybox: true,
+      fancybox: false,
       pjax: false,
       loading: {
         gif: '/images/theme/loading.gif',
@@ -158,42 +154,87 @@
     
   </div>
   
-  <ul class="menu">
+  
+<ul class="menu">
   
     <li>
-      <a href="/" aria-current="page">首页</a>
+      
+      
+        
+        <a href="/" aria-current="page">首页</a>
+        
+      
+      
     </li>
   
     <li>
-      <a href="/archives/">文章</a>
+      
+        <details name="navigation">
+          <summary>文章</summary>
+          <ul class="submenu">
+      
+      
+        <li>
+        <a href="/archives/">列表</a>
+        </li>
+      
+        <li>
+        <a href="/categories/">分类</a>
+        </li>
+      
+      
+          </ul>
+        </details>
+      
     </li>
   
     <li>
-      <a href="/categories/">分类</a>
+      
+        <details name="navigation">
+          <summary>书影音</summary>
+          <ul class="submenu">
+      
+      
+        <li>
+        <a href="/galleries/">摄影</a>
+        </li>
+      
+        <li>
+        <a href="/books/">阅读</a>
+        </li>
+      
+        <li>
+        <a href="/movies/">观影</a>
+        </li>
+      
+        <li>
+        <a href="/games/">游戏</a>
+        </li>
+      
+      
+          </ul>
+        </details>
+      
     </li>
   
     <li>
-      <a href="/galleries/">摄影</a>
+      
+      
+        
+        <a href="/about/">关于我</a>
+        
+      
+      
     </li>
   
     <li>
-      <a href="/books/">书籍</a>
-    </li>
-  
-    <li>
-      <a href="/movies/">电影</a>
-    </li>
-  
-    <li>
-      <a href="/games/">游戏</a>
-    </li>
-  
-    <li>
-      <a href="/about/">关于我</a>
-    </li>
-  
-    <li>
-      <a target="_blank" rel="noopener" href="https://en.lianganran.top/" hreflang="en" title="English website">EN</a>
+      
+      
+        
+        <a target="_blank" rel="noopener" href="https://en.lianganran.top/" hreflang="en" title="English website">EN</a>
+        
+      
+      
     </li>
   
 </ul>
@@ -215,7 +256,7 @@
                       d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
                   </defs>
                   <g class="preview-parallax">
-                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(var(--color-background-rgb),0.7"></use>
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(var(--color-background-rgb),0.7)"></use>
                     <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(var(--color-background-rgb),0.5)"></use>
                     <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(var(--color-background-rgb),0.3)"></use>
                     <use xlink:href="#gentle-wave" x="48" y="7" fill="var(--color-background)"></use>
@@ -246,7 +287,8 @@
   <div class="post-wrap">
     
     <a href="/2023/12/10/Index-Masstree/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -270,7 +312,8 @@
   <div class="post-wrap">
     
     <a href="/2023/07/10/k8s%E5%85%A5%E9%97%A8/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -294,7 +337,8 @@
   <div class="post-wrap">
     
     <a href="/2023/06/12/mac%E6%8C%87%E5%8D%97/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -318,7 +362,8 @@
   <div class="post-wrap">
     
     <a href="/2023/02/10/Lecture%2010%20%E6%95%B0%E6%8D%AE%E6%A0%A1%E9%AA%8C%E7%A0%81/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -342,7 +387,8 @@
   <div class="post-wrap">
     
     <a href="/2023/02/10/Lecture%2011%20Raid%E5%86%97%E4%BD%99%E7%A3%81%E7%9B%98%E9%98%B5%E5%88%97/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -366,7 +412,8 @@
   <div class="post-wrap">
     
     <a href="/2023/02/10/Lecture%2012%20%E8%99%9A%E6%8B%9F%E5%82%A8%E5%AD%98%E5%99%A8/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -390,7 +437,8 @@
   <div class="post-wrap">
     
     <a href="/2023/02/10/Lecture%2013%20%E6%80%BB%E7%BA%BF/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -414,7 +462,8 @@
   <div class="post-wrap">
     
     <a href="/2023/02/10/Lecture%2014%20%E6%8C%87%E4%BB%A4%E9%9B%86/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -438,7 +487,8 @@
   <div class="post-wrap">
     
     <a href="/2023/02/10/Lecture%2015%20%E6%8C%87%E4%BB%A4%E6%B5%81%E6%B0%B4%E7%BA%BF/" class="post-image">
-      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png" draggable="false">
+      
+      <img decoding="async" loading="lazy" src="https://lar-main.oss-cn-shanghai.aliyuncs.com/gallery/gallery/%E9%A3%8E%E5%85%89/5D4F56FB9E1CB22675B95332AE79BE23.png?x-oss-process=image/resize,w_960/quality,q_85/format,webp" draggable="false" fetchpriority="low">
     </a>
     <div class="post-content">
       <div class="post-content-wrap">
@@ -530,8 +580,6 @@
 
 
 
-
-  <script defer src="/lib/fancybox/fancybox.js"></script>
 
 
 
